@@ -27,7 +27,7 @@
 
 ## 2 · App Store Connect: paste and tick in one sitting
 
-- [ ] **R-06 · Territories:** exactly Taiwan, US, Japan, Hong Kong, Macau. It defaults to *all*. Before adding any more later, read [[operations#gate-table--read-this-before-adding-any-territory]].
+- [ ] **R-06 · Territories:** exactly these 12: Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada. Left out on purpose: Korea, Thailand, Indonesia (decided 2026-12-01). It defaults to *all*. Before adding any more later, read [[operations#gate-table--read-this-before-adding-any-territory]].
 - [ ] **R-07 · Age-rating questionnaire.**
 - [ ] **R-08 · 繁體中文 on the subscription product.** Suggested: 訂閱 / 關閉廣告橫幅。其他功能訂不訂閱都一樣。
 - [ ] **R-09 · Privacy nutrition labels:** precise location, app functionality, foreground only, never tracking. With no crash SDK (E-02), there is nothing else to declare.

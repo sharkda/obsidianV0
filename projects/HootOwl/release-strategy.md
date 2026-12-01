@@ -59,7 +59,7 @@ Metadata and binary are separate tracks. Do the metadata **while** the build pro
 
 **Before you build anything**
 - [ ] App Store Connect: app name `Find Parking TW`, subtitle `Taipei & New Taipei parking`
-- [ ] Availability: **Taiwan, US, Japan, Hong Kong, Macau** — set by hand; it defaults to *all territories* and would put you in the EEA with no consent platform ([[operations#gate-table--read-this-before-adding-any-territory]])
+- [ ] Availability: **Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada** (12, as of 2026-12-01) — set by hand; it defaults to *all territories* and would put you in the EEA with no consent platform ([[operations#gate-table--read-this-before-adding-any-territory]])
 - [ ] Age rating questionnaire
 - [ ] Privacy labels — location, plus whatever AdMob implies. Evidence for the location half is in [[00-location-privacy-audit]]
 - [ ] Subscription: Traditional Chinese localisation on the **product**, plus its review screenshot

@@ -311,7 +311,7 @@ Deliberately says what the user gets and what does **not** change. Apple rejects
 
 ## Territories — where the app is sold
 
-**Decided 2026-09-07/08. Ship to: Taiwan, US, Japan, Hong Kong, Macau.** (HK/Macau added 2026-09-08.) **Do not add EEA/UK or mainland China without doing the work in the gate table below first.**
+**Decided 2026-09-07/08. Ship to: Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada.** (HK/Macau added 2026-09-08; the other 7 added 2026-12-01. Korea, Thailand and Indonesia were deliberately left out: Korea for strict consent rules, Indonesia for PSE registration, Thailand by Jim's choice.) **Do not add EEA/UK or mainland China without doing the work in the gate table below first.**
 
 ⚠️ **App Store Connect defaults to *all* territories.** Availability must be set by hand, or the app ships into the EEA with no consent platform — the exact thing this decision avoids.
 
@@ -339,7 +339,7 @@ And excluding them costs nothing, because **availability is changed any time in 
 | **Hong Kong / Macau** | ~~Nothing. Go ahead.~~ — **added 2026-09-08** | No |
 | **EEA / UK** | Integrate **Google UMP** (a certified CMP) and ship a build containing it. Only then enable the territories. | **Yes** |
 | **Mainland China** | Obtain an **ICP filing (备案)** — needs a Chinese entity or a filing agent. Note it earns nothing anyway: **Google is blocked in mainland China, so AdMob serves no ads there.** | No, but the filing gates submission |
-| **Anywhere else** | Check two things: does that region have a consent regime, and does AdMob serve there? | Depends |
+| **Anywhere else** | Check two things: does that region have a consent regime, and does AdMob serve there? | Depends. **2026-12-01:** SG, MY, VN, PH, AU, NZ, CA added on this check (no CMP rule, AdMob serves); KR, TH, ID left out. |
 
 **Hong Kong and Macau are separate App Store territories from mainland China** — no ICP, AdMob works normally, and they already read your 中文. If Chinese-speaking reach is the goal, those are the ones to add; mainland China is not.
 
