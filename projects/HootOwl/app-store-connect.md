@@ -464,6 +464,18 @@ Jim: *"should I specify my routing app coverage file? right now I don't do navig
 >
 > Handing a destination to another app is **not** routing, either way. It is the same category as opening a phone number or an address — which is exactly why no coverage file applies.
 
+### App Compliance page — 2026-12-01
+
+- **Security Assessment / AI Generated or Synthetic Content** rows appear only for **China mainland**. They go away once China mainland is unticked in availability, which it is (R-06). Nothing to fill.
+- **Digital Services Act:** already set as trader.
+- **Labels and Markings, Regulated Medical Devices:** not applicable.
+
+### Age Ratings — 2026-12-01
+
+- Questionnaire done, result **4+**. Brazil **AL**, Korea **ALL**, Vietnam **00+** are Apple's automatic local labels for the same rating; "Operating Systems Earlier than Version 26" is also automatic.
+- **Age Suitability URL:** optional, left empty.
+- The advertising answer should be **Yes** (AdMob banner); it still rates 4+.
+
 ### The two pages on `sharkda.github.io`, and why neither redirects
 
 Jim, looking at the new root: *"that is the support page, i thought we want the root to redirect to marketing page?"*
@@ -833,5 +845,6 @@ Nothing takes effect until you hit Publish. It is editable afterwards.
 
 # Changelog
 
+- **2026-12-01** — App Compliance and Age Ratings answers added to §2.6; territories set to 12 (see [[operations]]).
 - **2026-09-18** — §3.4 rewritten and §3.5 added. The draft's key claim (*the list is not location-filtered*) was **verified in the code and against the live feed** rather than left as an assertion, and the instruction order was inverted: the All tab plus an uppercase `TPE` search now leads, because a reviewer has the binary and not your simulator. Found in passing that `tpe` matches nothing, which promotes **J-01** from a backlog nicety to rejection insurance.
 - **2026-09-14** — page created by folding together the two notes written earlier the same day (`testflight` and `store-listing`), so that all ASC copy lives in one place. Contents: the field map, name/subtitle, Promotional Text (5 options), What to Test for build 1, Beta App Description, Feedback Email, Beta App Review notes.

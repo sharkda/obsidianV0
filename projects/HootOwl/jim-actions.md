@@ -27,8 +27,8 @@
 
 ## 2 · App Store Connect: paste and tick in one sitting
 
-- [ ] **R-06 · Territories:** exactly these 12: Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada. Left out on purpose: Korea, Thailand, Indonesia (decided 2026-12-01). It defaults to *all*. Before adding any more later, read [[operations#gate-table--read-this-before-adding-any-territory]].
-- [ ] **R-07 · Age-rating questionnaire.**
+- [x] **R-06 · Territories:** exactly these 12: Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada. Left out on purpose: Korea, Thailand, Indonesia (decided 2026-12-01). **Saved in ASC 2026-12-01**; "available in all future countries" left unticked. It defaults to *all*. Before adding any more later, read [[operations#gate-table--read-this-before-adding-any-territory]].
+- [x] **R-07 · Age-rating questionnaire.** Done: 4+ (Brazil AL, Korea ALL, Vietnam 00+ are the local equivalents). Age Suitability URL left empty. If a reviewer ever asks, check the advertising answer says Yes (AdMob banner); it still rates 4+.
 - [ ] **R-08 · 繁體中文 on the subscription product.** Suggested: 訂閱 / 關閉廣告橫幅。其他功能訂不訂閱都一樣。
 - [ ] **R-09 · Privacy nutrition labels:** precise location, app functionality, foreground only, never tracking. With no crash SDK (E-02), there is nothing else to declare.
 - [ ] **R-17 · Listing in 繁體中文:** description, keywords and screenshots, plus the data-source credit line (R-12). Drafts: [[app-store-connect]]
