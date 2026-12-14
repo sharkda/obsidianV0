@@ -4,6 +4,20 @@ Known issues, gotchas, and bugs encountered/fixed. Newest at top.
 
 ---
 
+## 2026-12-14 — Every Taipei count froze on 2026-10-19 and still looked live (fixed)
+
+**Symptom:** Jim noticed TPE0080 always showed 17 and TPE0835 always 25, green, for weeks.
+**Root cause:** around 2026-10-21 Taipei stopped updating `TCMSV_allavailable.json` and `TCMSV_alldesc.json` and publishes only `.xml`. The JSON files stayed online with HTTP 200, so every download succeeded. The whole city, not just Cyclops, showed the 2026-10-19 counts for eight weeks.
+**How it hid:** freshness was judged by when *we* last downloaded, never by the feed's own `UPDATETIME`. A frozen file that downloads fine looks fresh forever. The feed time was also read in the device's time zone, so on a US device it looked 16 hours newer.
+**Fix (`3c10dbe`):**
+- Read the two XML feeds into the existing models.
+- Once the feed's `UPDATETIME` is older than 30 minutes, it caps freshness (`Municipal.feedCapped`), so a frozen feed dims and shows the "live updates have stopped" banner.
+- Read the feed's CST as Asia/Taipei.
+- Debug-only watchdog `TpeFeedWatchdog` logs when TPE0080 or TPE0835 holds one count for 24 hours.
+**Verified:** simulator, 2026-12-14 18:58. The app's numbers matched the live XML lot for lot. Debug and Release both build.
+**Not changed:** `TpeOpenDataEnum` (developer screens only) still points at the JSON.
+**Later safety net:** cross-check against TDX, [[tdx-multicity]] phase 3.
+
 ## 2026-11-12 — The map pulsed in and out while the user moved (fixed)
 
 **Symptom:** recording the App Preview drive, the map zoomed in, then out, on every location update.

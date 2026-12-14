@@ -66,6 +66,8 @@ The growth path for the whole app, and the one feature that changes what the pro
 - `destinationChoices` in `Municipal+Coverage.swift`, which Jim deliberately cut to **one** entry (Taipei) because two adjacent cities was a meaningless choice. A genuinely separate city is the case that earns a second entry back.
 - The App Store listing, where coverage is in the **first sentence** of both descriptions, and the promotional text — the one field that changes **without a build**, which is exactly what it is for: 「全新上線：基隆市」.
 
+**How to get the feeds:** through TDX, one schema for about ten cities, with a server in front because of the rate limit. Evaluation, measured coverage and the plan are in [[tdx-multicity]].
+
 **Size:** the per-city work is now mostly normalised through `Municipal`, which was the point of that framework. The unknown is always the feed.
 
 ---

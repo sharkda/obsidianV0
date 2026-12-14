@@ -31,6 +31,7 @@
 | Note | Holds |
 |---|---|
 | [[data-sources]] | The two open-data portals, contacts, licence, and Claude's re-check schedule |
+| [[tdx-multicity]] | TDX for more cities: what it returns per city, the rate limit, the server design and the plan |
 | [[data-schema-lifecycle]] | What happens when a city changes its feed: the six-stage plan and the J/C tables |
 | [[privacy-policy]] | Review of the live policy against what the app actually does |
 | [[onboarding]] | The three screens' copy, and Jim's request table |
@@ -43,7 +44,7 @@
 
 ## Sessions and archive
 
-- **`sessions/`** holds only the newest session note(s). Latest: [[2026-12-01]].
+- **`sessions/`** holds only the newest session note(s). Latest: [[2026-12-14]].
 - **`archive/`** holds everything historical, unchanged:
   - `archive/sessions/`: every older session, 2026-08-13 → 2026-10-21
   - `archive/notes/`: superseded topic notes ([[when-field-name-changes]], [[cyclops-first-run]], [[tab-restore-pill]])

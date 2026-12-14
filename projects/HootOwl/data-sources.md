@@ -25,6 +25,7 @@
 | 2025-01-04 `f56c622` | Taipei static | `serviceTime` went missing on some lots | → `String?` | 🟢 high |
 | 2026-03-05 `59ad77c` | Taipei static | `tel` went missing on some lots | → `String?` | 🟢 **high — the cleanest case; two years in, model settled** |
 | 2026-09-16 `e45051c` | NTPC live | bulk CSV endpoint WAF-blocked, F5 page served as **HTTP 200** | paginate + a release | 🟢 certain — diagnosed below |
+| **2026-10-21** | **Taipei live + static** | **moved to XML only; the `.json` blobs stayed online, frozen at 2026-10-19, HTTP 200** | `3c10dbe`: read XML; freshness now capped by the feed's own time | 🟢 certain, found 2026-12-14 ([[bugs]]) |
 | 2026-10-15 | Taipei static | payload truncated and spliced upstream, byte-identical across fetches | **none yet** | 🟢 certain — [[2026-10-15]] |
 
 **The pattern, and it is not the one we feared.** Zero renames in 31 months. The recurring failure is **a mandatory field quietly going missing** (3×), and the severe ones were **transport** (the WAF block) and **corruption** (the truncation) — neither of which is a schema change at all.
@@ -36,6 +37,9 @@
 
 **Source:** https://data.taipei/dataset/detail?id=d5c0656b-5250-4179-a491-c94daa56ef2c
 **Dataset:** 臺北市停車場資訊 — the app's own feed, publishing both 臺北市停車場資訊V2 (static) and 剩餘停車位數V2 (live).
+
+> [!warning] Since 2026-10-21 only the XML files are live
+> `https://tcgbusfs.blob.core.windows.net/blobtcmsv/TCMSV_allavailable.xml` and `TCMSV_alldesc.xml`. The `.json` versions still download but froze on 2026-10-19. The dataset page lists only the XML. No public reason was found. **To check freshness:** `curl -sI <url> | grep -i last-modified`.
 
 | Field | Value as of 2026-09-09 |
 |---|---|

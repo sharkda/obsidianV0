@@ -4,6 +4,11 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-14 — A feed's own timestamp can veto "fresh"; more cities come through TDX via a server
+
+**Freshness:** a successful download no longer proves data is current. When the feed's own publish time is older than 30 minutes, it wins (`Municipal.feedCapped`). Only past 30 minutes, because the feed time always trails our clock by a few minutes, and capping every time would flicker healthy cells. **Why:** Taipei's JSON downloaded fine for eight weeks after it froze ([[bugs]]).
+**More cities (Jim asked):** TDX for city #3 onwards. Taipei and New Taipei stay direct, because New Taipei isn't on TDX and Taipei direct has more lots. Never call TDX from the app: the key allows 5 requests per minute across all users. Plan and measurements in [[tdx-multicity]]. Not started.
+
 ## 2026-11-12 — On the map, the user's zoom wins; fit to nearby lots only once
 
 **Decision (Jim asked: *"can you keep the zoom factor?"*):** the map fits to the nearest lots once when it opens or when the user asks for "back to me". After that, location updates only re-centre, at the camera height on screen. A user who has pinched keeps their zoom and never gets an automatic fit.
