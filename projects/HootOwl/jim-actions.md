@@ -29,8 +29,8 @@
 
 - [x] **R-06 · Territories:** exactly these 12: Taiwan, US, Japan, Hong Kong, Macau, Singapore, Malaysia, Vietnam, Philippines, Australia, New Zealand, Canada. Left out on purpose: Korea, Thailand, Indonesia (decided 2026-12-01). **Saved in ASC 2026-12-01**; "available in all future countries" left unticked. It defaults to *all*. Before adding any more later, read [[operations#gate-table--read-this-before-adding-any-territory]].
 - [x] **R-07 · Age-rating questionnaire.** Done: 4+ (Brazil AL, Korea ALL, Vietnam 00+ are the local equivalents). Age Suitability URL left empty. If a reviewer ever asks, check the advertising answer says Yes (AdMob banner); it still rates 4+.
-- [ ] **R-08 · 繁體中文 on the subscription product.** Suggested: 訂閱 / 關閉廣告橫幅。其他功能訂不訂閱都一樣。
-- [ ] **R-09 · Privacy nutrition labels:** precise location, app functionality, foreground only, never tracking. With no crash SDK (E-02), there is nothing else to declare.
+- [ ] **R-08 · 繁體中文 on the subscription product.** Suggested: 訂閱 / 關閉廣告橫幅。其他功能訂不訂閱都一樣。 **12-23:** the paywall already shows the zh name 付費使用; check it is the name you want. Subscription review info (screenshot + notes) filled 12-23, see [[app-store-connect]] §3.6.
+- [ ] **R-09 · App Privacy** (blocks "Add for Review", 2026-12-16): Privacy Policy URL, then Data collection **Yes**, AdMob rows only, **used for tracking: Yes** (the binary has NSUserTrackingUsageDescription, ATT is requested). Location is NOT ours to declare. Then **Publish**. Click-through: [[app-store-connect#Part 5 — App Privacy — a click-through]]. Also **Pricing → Free** (same blocker list).
 - [ ] **R-17 · Listing in 繁體中文:** description, keywords and screenshots, plus the data-source credit line (R-12). Drafts: [[app-store-connect]]
 - [ ] **Listing fields:** name `Find Parking TW` and subtitle `Taipei & New Taipei parking` · the three URL fields (en **and** zh-Hant) · Marketing URL `https://sharkda.github.io` · categories Navigation then Travel · copyright `2026 Yu-Ching Hsu`. All paste-ready in [[app-store-connect]].
 - [ ] **R-20 · Paste the App Review notes.** → [[app-store-connect]]

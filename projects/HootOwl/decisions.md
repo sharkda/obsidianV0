@@ -4,6 +4,12 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-23 — Subscription: return after purchase; Xcode runs the ASC-synced StoreKit file
+
+**Return after purchase:** a completed purchase sends the user back to where they opened the subscription page from, through a dedicated `purchaseSettledRelay`. **Why not the tier relay:** it also fires at launch and on restore, and those must never move the user. Apple's own "You're all set" sheet is the confirmation, so nothing is lost by leaving.
+**StoreKit config:** the scheme uses `hootowl.storekit`, the file Jim syncs from App Store Connect (Taiwan storefront). One file only; `storekit2026.storekit` was deleted. **Why:** two files let the simulator show a price ASC no longer had.
+**Subscription as set in ASC by Jim:** monthly, NT$30, 2-month free trial. **Tax categories:** Apple's defaults (App Store software; subscription matches the app).
+
 ## 2026-12-14 — A feed's own timestamp can veto "fresh"; more cities come through TDX via a server
 
 **Freshness:** a successful download no longer proves data is current. When the feed's own publish time is older than 30 minutes, it wins (`Municipal.feedCapped`). Only past 30 minutes, because the feed time always trails our clock by a few minutes, and capping every time would flicker healthy cells. **Why:** Taipei's JSON downloaded fine for eight weeks after it froze ([[bugs]]).

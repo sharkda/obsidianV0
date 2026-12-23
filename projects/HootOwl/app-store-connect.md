@@ -749,6 +749,31 @@ DATA SOURCES: 臺北市政府交通局停車管理工程處 and 新北市政府�
 
 ---
 
+## 3.6 Subscription (sub0) Review Information — filled 2026-12-23
+
+**Screenshot:** the single Chinese paywall from the Xcode run on `hootowl.storekit` (頭 2 個月免費，之後 $30.00/1 個月 · 付費使用 · 回復訂閱項目). Not the old three-phone image, which showed $3.99 / 3 months.
+
+**Review Notes** (as pasted):
+
+```text
+What the subscription does: it removes the banner ad. Nothing else is locked. Live parking counts, the map, search, pinned car parks and every other feature work exactly the same with or without it.
+
+Plan: monthly, with a 2-month free trial for new subscribers.
+
+Where to find it:
+1. The "Subscription" tab in the tab bar. The tab bar hides itself after 5 seconds; tap the round chevron button at the bottom right to bring it back.
+2. Or the card button in the top toolbar of the main screens. It appears only while not subscribed.
+
+After purchase: the banner ad disappears right away, the app returns to the screen you came from, and the Subscription tab shows the active plan with "Manage Subscription" and "Restore Purchases".
+
+Restore: the "Restore Subscription" button is on the paywall itself, and "Restore Purchases" is on the subscribed screen.
+
+No account or login is needed. Terms of Use and the Privacy Policy are linked on the paywall.
+```
+
+> [!warning] "returns to the screen you came from" is true only from `0dd60ac`. Submit a build from `2e33f21` or later.
+
+
 # Part 5 — App Privacy — a click-through
 
 **Jim, 2026-10-09:** *"can you provide me a walkthrough… so I can click through it, on the app connect?"*

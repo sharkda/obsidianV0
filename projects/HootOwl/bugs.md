@@ -4,6 +4,16 @@ Known issues, gotchas, and bugs encountered/fixed. Newest at top.
 
 ---
 
+## 2026-12-23 — Simulator paywall showed $3.99 / 3 months after Jim changed the plan in ASC (fixed)
+
+**Symptom:** paywall "Plan auto-renews for $3.99/3 months", while ASC and Jim's freshly synced `hootowl.storekit` said monthly NT$30.
+**Cause:** the hootowl scheme's StoreKit Configuration pointed at an older second file, `storekit2026.storekit`. Syncing updated a file nobody ran.
+**Fix:** `74c75d8` repointed the scheme; `2e33f21` deleted the old file and its pbxproj entries. **Check after any sync:** `grep StoreKitConfigurationFileReference -A1 hootowl.xcodeproj/xcshareddata/xcschemes/hootowl.xcscheme`.
+
+## 2026-12-15 — After subscribing, the subscription page just stayed (fixed, untested with a purchase)
+
+**Fix:** `0dd60ac`, `StoreObs.purchaseSettledRelay`. Sheet dismisses, pushed screen pops, the Subscribe tab returns to the previous tab. See [[decisions]] 2026-12-23. Also `2957a84`: renewal date was "3月-22-27".
+
 ## 2026-12-14 — Every Taipei count froze on 2026-10-19 and still looked live (fixed)
 
 **Symptom:** Jim noticed TPE0080 always showed 17 and TPE0835 always 25, green, for weeks.
