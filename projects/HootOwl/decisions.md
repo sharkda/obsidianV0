@@ -4,6 +4,10 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-24 — English stays the primary language for 1.0
+
+**Decision (Jim):** keep English (U.S.) as the App Store primary language; retry 繁體中文 after 1.0 is approved. **Why:** ASC refused the switch ("required screenshots for each version in this language") although the zh-Hant set filled the Required iPhone slot, and the cause wasn't found. **Cost is small:** users whose device is in Chinese get the zh-Hant page regardless; primary only decides the fallback for untranslated territories (Japan, Vietnam, Malaysia), where English is arguably the better fallback anyway.
+
 ## 2026-12-23 — Subscription: return after purchase; Xcode runs the ASC-synced StoreKit file
 
 **Return after purchase:** a completed purchase sends the user back to where they opened the subscription page from, through a dedicated `purchaseSettledRelay`. **Why not the tier relay:** it also fires at launch and on restore, and those must never move the user. Apple's own "You're all set" sheet is the confirmation, so nothing is lost by leaving.
