@@ -116,3 +116,58 @@ TDX ──(1 key, ≤5 req/min)──▶ our poller ──▶ one JSON per city 
 ## Related
 
 [[data-sources]] · [[data-schema-lifecycle]] · [[roadmap]] · [[bugs]] · [[decisions]]
+
+---
+
+## 2026-12-24 — TDX proxy on Cloudflare Workers
+
+> [!info] Added 2026-12-24, at Jim's request. Everything above this line is unchanged from 12-14. Where the two disagree, see **Conflicts with the 12-14 notes, to settle** at the end of this section.
+
+### Decided (Jim, 2026-12-24)
+- **Cloudflare Workers** (not CloudFront) sits between the app and TDX.
+- **The TDX key never goes in the app.** The Worker gets the TDX token itself.
+- **Why:** so the TDX key can't leak out with the app. Anything in the app binary can be extracted.
+
+### Still open
+- **Hsinchu data source:** TDX or Hsinchu City's own open data.
+- **Cache times:** how long the Worker caches the token and the availability data.
+- **Rate limit:** for app → Worker, and how the Worker spreads TDX's 5 per minute.
+
+### Proposal (not decided, still being evaluated)
+1. Flow: HootOwl app → Worker → TDX API.
+2. Client ID and secret stored with `wrangler secret put`, never in git.
+3. Worker exchanges them for a token via OAuth2 client_credentials, caches it, and refreshes shortly before it expires.
+4. Short Worker-side cache of parking data, shared by all users, to save quota.
+5. Only the paths the app needs are open: no open proxy. Plus a rate limit.
+6. TDX 401 → refresh the token and retry once. TDX 429 or outage → serve the old cache with its data time.
+7. Swift side: base URL points at the Worker; no TDX key left in the app.
+
+### Next steps (Jim's "do these first")
+1. Find the parking networking layer and models in the codebase.
+2. Check TDX's official docs: token endpoint, Hsinchu parking API paths, update frequency, current quota. No assumptions from memory.
+3. Check whether TDX's Hsinchu data has live free-space counts, and compare with Hsinchu City open data.
+4. A short plan for Jim to confirm before any code.
+
+### Measured 2026-12-24 (with Jim's key; no credentials in this note)
+- **Token** endpoint as above: token valid `86400` s (24 h).
+- **Quota headers:** `x-ratelimit-limit-minute: 5`, unchanged from 12-14.
+- **新竹市 `Hsinchu`:** `CarPark` lists **24 lots** (static, last updated 2026-09-10, `UpdateInterval` 14400). `ParkingAvailability` returns **0 records** (`UpdateInterval: -1`). **No live counts on TDX.**
+- **新竹縣 `HsinchuCounty`:** `CarPark` **39 lots**, `ParkingAvailability` **0 records**. Same picture.
+- Same as 12-14, so this isn't a one-off outage.
+
+### Conflicts with the 12-14 notes, to settle (asked Jim 2026-12-24)
+1. **Which city first:** the decision of 2026-09-20 and roadmap F-02 say **Keelung (基隆) first**. The 12-24 brief says **Hsinchu (新竹) first**.
+2. **Proxy vs poller:** the 12-14 design is a **scheduled poller** that publishes one JSON per city to a CDN, so user traffic never reaches TDX. The 12-24 proposal is a **request-driven proxy** with a short cache.
+3. **Hsinchu via TDX:** TDX has no live Hsinchu data (above). Unless that changes, Hsinchu means Hsinchu City's own feed.
+4. **Platform:** the 12-14 note left this open ("next to the receipts cloud function", which is in fact dead config). Cloudflare Workers settles it. Noted here, not a real conflict.
+5. **The secret already in the app:** still in `Tdx.swift` and in build 7. The 12-24 decision means it should be rotated once the Worker holds it, or removed from the target.
+
+### Measured 2026-12-24, 20:54 — Hsinchu City's own feed (新竹市 open data)
+- **Dataset:** data.gov.tw `129136` 「新竹市剩餘停車位資訊」, licence 政府資料開放授權條款－第1版. Its listed frequency says "every year", which is wrong: the data is live.
+- **The URL on data.gov.tw is stale:** `https://hispark.hccg.gov.tw/OpenData/GetParkInfo` now 301s to a web page. **The working URL:** `https://hisparkweb.hccg.gov.tw/OpenData/GetParkInfo`, plain JSON, **no key**.
+- **53 records, 49 with car spaces.** 50 of 53 updated within 5 minutes of the fetch; 3 were stale (2 from the afternoon, 1 from 12-23).
+- **Fields:** `PARKNO`, `PARKINGNAME`, `ADDRESS`, `BUSINESSHOURS`, fares in `WEEKDAYS` / `HOLIDAY`, `FREEQUANTITY` / `TOTALQUANTITY` (car), plus motorbike `…MOT`, disabled `…DIS`, **EV `…ECAR`**, `…FDY`, `…BIG`, `…CW`. `LONGITUDE` / `LATITUDE` in **WGS84** and a per-lot `UPDATETIME`.
+- **Static info and availability come in one file**, unlike TDX's two calls.
+- **vs TDX:** TDX lists 24 Hsinchu lots and **no live counts**. Hsinchu's own feed has 53 lots, live, with EV counts. **Hsinchu's own feed is clearly better.**
+- **Not checked:** 新竹縣's own feed, and how often `UPDATETIME` really moves (one sample only).
+- **TDX quota docs:** TDX's sample-code README says the per-key limit depends on the subscription plan (since 2024-04-29), and the token endpoint allows 20 calls per minute per IP. The plan table itself is **unverified**. Our key's measured limit is 5 per minute.

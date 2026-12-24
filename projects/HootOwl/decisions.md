@@ -4,6 +4,10 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-24 — TDX goes through a Cloudflare Worker; the key never ships in the app
+
+**Decision (Jim):** Cloudflare Workers is the proxy between the app and TDX; the Worker gets the token, and no TDX key is in the app. **Why:** a key in the app leaks with every copy of it. Cache times, rate limit and Hsinchu's source are still open; the proposed design is in [[tdx-multicity#2026-12-24 — TDX proxy on Cloudflare Workers]].
+
 ## 2026-12-24 — App privacy manifest: NSPrivacyTracking false, no tracking domains
 - The app target's manifest covers our own code only; AdMob's bundled manifest declares its tracking (Device ID). ATT prompt and the ASC privacy answers (Device ID + Advertising Data = tracking) are unchanged.
 - Never list Google's ad domains in `NSPrivacyTrackingDomains`: iOS blocks them when ATT is declined, so ads would stop for most users.
