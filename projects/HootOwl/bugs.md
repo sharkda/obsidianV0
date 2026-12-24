@@ -4,6 +4,12 @@ Known issues, gotchas, and bugs encountered/fixed. Newest at top.
 
 ---
 
+## 2026-12-24 — Build 6 rejected: ITMS-91064, invalid privacy manifest (fixed in build 7)
+- **Symptom:** submission 10:26, rejected ~13:45. ASC showed only "Rejected"; the reason came by **email** (not on the submission page).
+- **Cause:** `hootowl/PrivacyInfo.xcprivacy` had `NSPrivacyTracking` **true** with an **empty** `NSPrivacyTrackingDomains`. Apple requires at least one domain when tracking is true (the email's wording is the reverse, but that's the rule).
+- **Fix (`6a869aa`):** app-level `NSPrivacyTracking` → **false** (our code doesn't track; AdMob's own manifest declares it). Domains stay empty. Comments moved out of the plist to `PrivacyInfo.README.md`. Build → 7. Verified in the Release bundle.
+- **Lesson:** Xcode's validation doesn't catch this; only App Store processing does. Where to look for a rejection reason: the email first.
+
 ## 2026-12-23 — Simulator paywall showed $3.99 / 3 months after Jim changed the plan in ASC (fixed)
 
 **Symptom:** paywall "Plan auto-renews for $3.99/3 months", while ASC and Jim's freshly synced `hootowl.storekit` said monthly NT$30.

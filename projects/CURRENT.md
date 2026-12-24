@@ -9,9 +9,10 @@
 
 ## Where things stand
 
-- **App repo:** `main` = `origin/main`, build **6**, nothing uncommitted. **Build 6 is uploaded and attached to version 1.0** (archived from `2e33f21`: Taipei XML fix, return after purchase, correct StoreKit file).
+- **App repo:** `main` = `origin/main` = `6a869aa`, build **7**. **Build 6 was REJECTED 12-24** (ITMS-91064: privacy manifest had tracking true with no domains). Fixed in `6a869aa`; → [[bugs]], [[decisions]].
+- **Jim, now:** Xcode → Archive build 7 → upload → in ASC version 1.0 swap build 6 for 7 → Resubmit to App Review. The two subscription items stay Ready for Review.
 - **Subscription in ASC:** monthly, NT$30, 2-month free trial. Review screenshot and notes filled 12-23 ([[app-store-connect]] §3.6). Xcode now runs the synced `hootowl.storekit`; the old second file is gone. → [[bugs]]
-- **Jim is about to submit.** Done: territories (12), age rating, compliance, tax (defaults), App Privacy data answers, subscription review info, build 6 attached. **Left:** Age Ratings new questions (Location Sharing, Dating: both No), price Free, Privacy Policy URL, then Add for Review → Submit. Release is set to **automatic**.
+- **Submitted 12-24 10:26** with all metadata done (territories, age rating, compliance, tax, App Privacy, subscription review info). Release is set to **automatic**.
 - **Primary language stays English for 1.0** (zh-Hant switch refused by ASC, cause not found). → [[decisions]]
 - **Untested:** return-to-previous-screen after a purchase (simulator or sandbox). Renewal date now locale-aware.
 - **Open, triage for 1.0:** DestinationBar does not refresh when a location fix arrives. → [[bugs]]

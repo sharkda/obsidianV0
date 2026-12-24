@@ -4,6 +4,11 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-24 — App privacy manifest: NSPrivacyTracking false, no tracking domains
+- The app target's manifest covers our own code only; AdMob's bundled manifest declares its tracking (Device ID). ATT prompt and the ASC privacy answers (Device ID + Advertising Data = tracking) are unchanged.
+- Never list Google's ad domains in `NSPrivacyTrackingDomains`: iOS blocks them when ATT is declined, so ads would stop for most users.
+- Rationale lives in `hootowl/PrivacyInfo.README.md`, not as plist comments.
+
 ## 2026-12-24 — English stays the primary language for 1.0
 
 **Decision (Jim):** keep English (U.S.) as the App Store primary language; retry 繁體中文 after 1.0 is approved. **Why:** ASC refused the switch ("required screenshots for each version in this language") although the zh-Hant set filled the Required iPhone slot, and the cause wasn't found. **Cost is small:** users whose device is in Chinese get the zh-Hant page regardless; primary only decides the fallback for untranslated territories (Japan, Vietnam, Malaysia), where English is arguably the better fallback anyway.
