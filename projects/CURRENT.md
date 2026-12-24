@@ -35,6 +35,7 @@
 | What do I (Jim) have to do? | [[jim-actions]] |
 | What ships in 1.0 / 1.1 / 1.2+? Every open ID | [[release-plan]] |
 | What happened last session? | [[2026-12-23]] |
+| How do I submit / what did that ASC error mean? | [[submission-playbook]] |
 | Which note answers which question? | [[INDEX]] |
 | New machine, or how we work? | [[working-agreements]] |
 | Why did we decide X? Known bugs? | [[decisions]] · [[bugs]] |

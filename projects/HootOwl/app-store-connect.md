@@ -1,5 +1,7 @@
 # App Store Connect — all the copy
 
+> [!tip] **Submitting?** The order of steps and every error we hit are in [[submission-playbook]]. This note holds the copy.
+
 **The single page for everything App Store Connect asks you to type.** Listing metadata, TestFlight, review notes — all of it, paste-ready, in the order ASC asks for it.
 
 Started 2026-09-14. **This page grows; it does not spawn siblings.** Every further piece of ASC copy — description, keywords, 中文, What to Test for build 2, review notes for a resubmission — gets appended here rather than becoming its own note. That is the point of it.
@@ -789,7 +791,7 @@ No account or login is needed. Terms of Use and the Privacy Policy are linked on
 > | **Purchases** | ⚠️ **`verifyReceipt` is dead config.** `CloudFuncEnum.swift` holds the Cloud Function URL as a **string constant with no callers** — grepped, zero. **No receipt is ever posted anywhere.** | **Not collected** |
 > | **Analytics / crashes** | **No Firebase, Crashlytics, Sentry or any analytics SDK** — none in source, none linked. (This is **E-02**, a known gap, and here it is a simplification.) | **Not collected** |
 > | **Account** | There is none. No login, no email, no name. | **Not collected** |
-> | **Ads — AdMob** | The one real collector, and **ATT is requested** (`ATTWarmup.swift:91`), so tracking is in play. `PrivacyInfo.xcprivacy` already declares `NSPrivacyTracking = true`. | ✅ **Declare this** |
+> | **Ads — AdMob** | The one real collector, and **ATT is requested** (`ATTWarmup.swift:91`), so tracking is in play. ~~`PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = true`~~. **Changed 2026-12-24 to false** (true with no domains got build 6 rejected, ITMS-91064). The ASC answers here are unaffected. → [[submission-playbook]] | ✅ **Declare this** |
 
 ---
 

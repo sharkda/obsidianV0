@@ -13,6 +13,7 @@
 | **[[release-plan]]** | *What ships when?* **The live table of every open ID**, in GM 1.0 / 1.1 / 1.2+ |
 | **[[release-strategy]]** | *How do I get through review?* TestFlight vs release, and what a reviewer will poke |
 | **[[app-store-connect]]** | *What do I paste into App Store Connect?* Every field, paste-ready |
+| **[[submission-playbook]]** | *How do I get a build through review, in order? What did that error mean last time?* |
 | **[[screenshots]]** | *What do I photograph?* R-10: sizes, shot list, captions, and the R-21 preview video |
 | **[[operations]]** | *How do I do the thing?* The Gist, the release checklist, territories, builds |
 
