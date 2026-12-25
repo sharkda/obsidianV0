@@ -4,6 +4,10 @@ Architectural and design decisions, with brief rationale. Newest at top.
 
 ---
 
+## 2026-12-25 — Ratings: ask engaged users at good moments, not paid users only
+
+**Decision (Jim, taking Claude's recommendation):** in 1.1, use Apple's built-in rating prompt, triggered right after subscribing or starting the trial, or after use on several separate days with a pinned car park. A Settings "rate this app" row is shown to everyone. **Why not paid users only (Jim's first idea):** subscribers are a few percent, and the 2-month trial means almost no one has paid in the first months, so the listing would sit without ratings. iOS caps the prompt at 3 times a year anyway, so timing matters more than audience. **Guideline limits:** choosing whom to ask is fine; rewarding a rating, or filtering with our own "do you like it?" pre-prompt, is not. → [[release-plan]] F-03
+
 ## 2026-12-24 — TDX goes through a Cloudflare Worker; the key never ships in the app
 
 **Decision (Jim):** Cloudflare Workers is the proxy between the app and TDX; the Worker gets the token, and no TDX key is in the app. **Why:** a key in the app leaks with every copy of it. Cache times, rate limit and Hsinchu's source are still open; the proposed design is in [[tdx-multicity#2026-12-24 — TDX proxy on Cloudflare Workers]].
