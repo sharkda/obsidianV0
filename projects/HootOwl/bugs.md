@@ -4,6 +4,10 @@ Known issues, gotchas, and bugs encountered/fixed. Newest at top.
 
 ---
 
+## 2026-12-25 — Rejected again: Guideline 3.1.2, no Terms of Use link in the description (fixed, metadata only)
+- Apple's automated check: an app with auto-renewable subscriptions must link the Terms of Use (EULA) **in the App Store description** of every localisation. The link inside the app (paywall) doesn't count.
+- **Fix:** a TERMS AND PRIVACY / 使用條款與隱私權 block at the end of both descriptions ([[app-store-connect]] §2.3, §2.5). Standard Apple EULA, as decided 2026-09-19. No new build.
+
 ## 2026-12-24 — Build 6 rejected: ITMS-91064, invalid privacy manifest (fixed in build 7)
 - **Symptom:** submission 10:26, rejected ~13:45. ASC showed only "Rejected"; the reason came by **email** (not on the submission page).
 - **Cause:** `hootowl/PrivacyInfo.xcprivacy` had `NSPrivacyTracking` **true** with an **empty** `NSPrivacyTrackingDomains`. Apple requires at least one domain when tracking is true (the email's wording is the reverse, but that's the rule).

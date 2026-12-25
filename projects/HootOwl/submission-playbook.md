@@ -37,6 +37,7 @@ Each item that blocked **"Add for Review"**, with the answer we gave:
 |---|---|---|
 | App Information → **Privacy Policy URL** | `https://jimhsuyc.wixsite.com/tataro/privacy-policy` | Paste with **no leading space** (cost a round trip 10-08). [[app-store-connect]] §2.6 |
 | Version → Support URL / Marketing URL | per localisation, **en and zh-Hant** | §2.6 |
+| Version → **Description: EULA link** | Required when there is an auto-renewable subscription, in **every** localisation | §2.3 / §2.5 end block |
 | **App Privacy** → data types | AdMob only: Device ID, Advertising Data, Product Interaction, Coarse Location, Crash Data, Performance Data. Device ID + Advertising Data = **linked + tracking**; the rest neither | Part 5. Publish it; editing the Privacy Policy URL is a separate Edit button |
 | **Pricing and Availability** | Price **Free**, base country Taiwan; **12 territories** (no China mainland) | [[jim-actions]] R-06 |
 | **Age Ratings** | 4+. Advertising = Yes. **Location Sharing = No, Dating = No** (questions added late 2026, required for new apps) | §2.6 |
@@ -74,6 +75,7 @@ Each item that blocked **"Add for Review"**, with the answer we gave:
 
 | Message | Cause | Fix |
 |---|---|---|
+| *Guideline 3.1.2: … does not include a functional link to the Terms of Use (EULA) in the app metadata* | Description had no EULA link (the in-app link doesn't count) | Add the EULA + Privacy links at the end of the Description in **every** localisation. Metadata only, no new build. 2026-12-25 |
 | *ITMS-91064: Invalid tracking information… NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty* | Manifest had tracking **true** + **empty** domains (the email words the rule backwards) | Tracking **false**, domains empty. `6a869aa`, build 7 |
 | *The URL is formatted incorrectly* | Leading space in the paste | Paste each URL on its own line |
 | *Unable to Add for Review: … NSUserTrackingUsageDescription … tracking* | Binary asks for ATT, but App Privacy said no tracking | App Privacy: Device ID + Advertising Data = tracking |
@@ -83,5 +85,5 @@ Each item that blocked **"Add for Review"**, with the answer we gave:
 
 ## 8. 1.0 timeline, for estimating next time
 
-- 09-08 privacy manifest + ATT · 10-06 to 10-09 listing copy, URLs, App Privacy walkthrough · 12-01 Compliance + Age Ratings · 12-16 build 6 upload; "Unable to Add" blockers · 12-23 subscription review info, StoreKit fix · **12-24 submitted 10:26 → rejected (ITMS-91064) → build 7.**
+- 09-08 privacy manifest + ATT · 10-06 to 10-09 listing copy, URLs, App Privacy walkthrough · 12-01 Compliance + Age Ratings · 12-16 build 6 upload; "Unable to Add" blockers · 12-23 subscription review info, StoreKit fix · **12-24 submitted 10:26 → rejected (ITMS-91064) → build 7 → rejected 12-25 (3.1.2: no EULA link in the description) → description fixed.**
 - Sessions: [[2026-12-23]] and earlier in `sessions/` and `archive/sessions/`.

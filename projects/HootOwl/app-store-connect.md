@@ -147,7 +147,15 @@ Find Parking TW is free and shows a banner advert. An optional subscription remo
 DATA SOURCES
 
 Parking data from the Taipei City and New Taipei City open data platforms, used under the Open Government Data License, version 1.0.
+
+
+TERMS AND PRIVACY
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://jimhsuyc.wixsite.com/tataro/privacy-policy
 ```
+
+> [!important] The TERMS AND PRIVACY block is required (added 2026-12-25). Apple rejected the 2026-12-24 submission (Guideline 3.1.2) because the description of an app with an auto-renewable subscription had no Terms of Use link. Keep it in **every** localisation. → [[submission-playbook]]
 
 ### What each claim rests on
 
@@ -301,6 +309,12 @@ Shorter than the English, and that is not laziness: Chinese says the same thing 
 資料來源
 
 停車資料來自臺北市政府與新北市政府開放資料平臺，依「政府資料開放授權條款－第1版」使用。
+
+
+使用條款與隱私權
+
+使用條款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+隱私權政策：https://jimhsuyc.wixsite.com/tataro/privacy-policy
 ```
 
 **The final paragraph is `opt_attribution_body` word for word** — the app's own Chinese attribution string, so the listing and the app cannot drift on a licence obligation.
