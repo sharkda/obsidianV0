@@ -761,7 +761,7 @@ DATA SOURCES: 臺北市政府交通局停車管理工程處 and 新北市政府�
 
 **Use §3.4 as written.** It needs no edit for the real submission: nothing in it is TestFlight-specific. ✅ **Rewritten 2026-10-09** to lead with the destination picker and to correct four claims that had gone stale — see the callout at the top of §3.4. **Do not skip this field even now that the empty state ships** — the empty state explains the map; only these notes tell a reviewer the All tab exists and works.
 
-**Worth adding when it exists:** a link to the demo video (R-13). Apple accepts one in this field, and for a geo-restricted app it is the single strongest artifact — it shows the app working in Taipei without the reviewer having to reproduce anything.
+**Demo video, add at the next submission:** https://youtube.com/shorts/klLKYlGU-2E (「找車位 001」, the same video the onboarding tutorial button opens; R-13 done 2026-12-25). Or upload the file under App Review Information → Attachment. Was: *a link to the demo video (R-13).* Apple accepts one in this field, and for a geo-restricted app it is the single strongest artifact — it shows the app working in Taipei without the reviewer having to reproduce anything.
 
 ---
 

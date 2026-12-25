@@ -46,7 +46,7 @@ Each item that blocked **"Add for Review"**, with the answer we gave:
 | Categories | Navigation primary, Travel secondary | §2.6 |
 | **Primary language** | English. A switch to 繁體中文 was refused ("required screenshots for each version") and the cause was never found. Retry after launch: check Media Manager's **iPad** tab and the sidebar for other platforms | [[decisions]] 2026-12-24 |
 | Screenshots | Media Manager: iPhone **6.1"/6.3" medium display (1206 × 2622) is the Required slot**, not 6.9" | [[screenshots]] |
-| App Review Information | reviewer notes | §3.4 / §3.5 |
+| App Review Information | reviewer notes + **demo video link** https://youtube.com/shorts/klLKYlGU-2E | §3.4 / §3.5 |
 | **Subscription (sub0)** → Review Information | paywall screenshot from the correct StoreKit file, plus review notes | §3.6 |
 
 ## 4. Submit

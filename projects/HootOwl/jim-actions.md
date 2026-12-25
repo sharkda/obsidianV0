@@ -51,7 +51,7 @@
 - [ ] **Send Claude the App Store URL** once you're live. It adds the download button to the home page.
 - [ ] **Check AdMob's app-ads.txt status** once you're live.
 - [ ] **D-06 · Watch early reviews** for the *"there will be more of them over time"* ad line.
-- [ ] **R-13 · Record the real tutorial video.** The Gist still points at your test clip.
+- [x] **R-13 · Real tutorial video:** done 2026-12-25. 「找車位 001」 https://youtube.com/shorts/klLKYlGU-2E is in the Gist (`tutorials.onboarding`, config version 6).
 - [ ] **R-21 · App preview video:** in progress. You record on the iPhone 18 Pro Max simulator with the scripts in `~/Movies/HootOwl-preview/` (start with `0-prepare`), then edit in iMovie. → [[2026-11-19]]
 - [ ] **J4 · Approve the stale-data copy** · **J7 · Paste the `feedStatus` block** · **J6 · Gist token** (optional). → [[data-schema-lifecycle]]
 - [ ] **R-15 · R-16 · Two New Taipei calls:** the blocked bulk download, and whether 02-29702960 / ext. 8607 is right.
