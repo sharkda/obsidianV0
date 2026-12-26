@@ -171,3 +171,12 @@ TDX ──(1 key, ≤5 req/min)──▶ our poller ──▶ one JSON per city 
 - **vs TDX:** TDX lists 24 Hsinchu lots and **no live counts**. Hsinchu's own feed has 53 lots, live, with EV counts. **Hsinchu's own feed is clearly better.**
 - **Not checked:** 新竹縣's own feed, and how often `UPDATETIME` really moves (one sample only).
 - **TDX quota docs:** TDX's sample-code README says the per-key limit depends on the subscription plan (since 2024-04-29), and the token endpoint allows 20 calls per minute per IP. The plan table itself is **unverified**. Our key's measured limit is 5 per minute.
+
+### 2026-12-26 — Jim: live counts are required → Hsinchu City uses its own feed; Hsinchu County checked
+- **Decided (Jim, 2026-12-26):** live free-space counts are a must. TDX has none for Hsinchu, so **新竹市 = the city's own feed** (`hisparkweb.hccg.gov.tw/OpenData/GetParkInfo`, above).
+- **新竹縣 has no live source found.**
+  - TDX `HsinchuCounty`: 39 lots, `ParkingAvailability` 0 records (measured 12-24).
+  - The county's own open data, data.gov.tw `109313` 「新竹縣路外停車場」 (file on `ws.hsinchu.gov.tw`): **143 lots, static only**. Fields: operator, phone, name, 行政區, address *as land-lot numbers*, type, space count as text ("小型車167格"), fee type. **No coordinates, no free-space count**, irregular updates.
+  - A web search for a county live-availability dataset found nothing.
+  - So the county could only be shown as a static map with no counts, and even that needs geocoding from land-lot numbers.
+- **Options for the county (not decided):** (a) skip it and say "no live data" in the coverage notice; (b) ask 新竹縣政府交通旅遊處 whether a live API exists (竹北 lots are often run by private operators with their own systems); (c) static-only pins later.
